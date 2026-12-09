@@ -1,0 +1,285 @@
+/* ============================================================
+   ESTILOS DE SALVE
+   Este archivo lo usan TODAS las páginas (la de inicio y las de cada día).
+   Si cambias algo aquí, cambia en todas a la vez.
+   ============================================================ */
+
+/* --- 1. TIPOGRAFÍA -------------------------------------------------
+   Cormorant Garamond es una letra elegante y gratuita (licencia OFL).
+   Los archivos están dentro de la carpeta "fonts", así la página no
+   depende de Google ni de ningún servidor externo.
+   La ruta es relativa a ESTE archivo (assets/style.css). */
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap; /* muestra el texto enseguida con otra letra y la cambia al cargar */
+  src: url("fonts/cormorant-garamond-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2");
+}
+
+/* --- 2. COLORES ----------------------------------------------------
+   Están tomados de tu logo. Se definen una sola vez aquí y se usan
+   abajo con var(--nombre). Para cambiar un color, cámbialo solo aquí. */
+:root {
+  --crema: #fbf1e1;         /* fondo (igual al del logo) */
+  --salvia: #2f4a2c;        /* verde oscuro: botones y títulos (se lee bien) */
+  --salvia-suave: #4f6b46;  /* verde del logo: solo decoración */
+  --arena: #d2ab62;         /* dorado del logo: líneas y bordes */
+  --texto: #33402e;         /* color del texto normal */
+  --gris: #7a7a72;
+  --rojo: #b3202a;          /* rojo navideño: títulos grandes y botones */          /* texto de "pendiente" */
+}
+
+/* --- 3. BASE -------------------------------------------------------- */
+* { box-sizing: border-box; }   /* el ancho incluye el relleno: evita sorpresas */
+
+body {
+  margin: 0;
+  background: var(--crema);
+  color: var(--texto);
+  font-family: "Cormorant Garamond", Georgia, serif; /* si falla la letra, usa Georgia */
+  font-size: 20px;
+  line-height: 1.5;
+  font-variant-numeric: lining-nums; /* números de altura normal: que el 1 no parezca una letra */
+}
+
+/* La "tarjeta" es la columna central. En celular ocupa todo el ancho;
+   en computador nunca pasa de 480 px para que se lea cómodo. */
+.tarjeta {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 28px 22px 44px;
+  text-align: center;
+}
+
+/* --- 4. LOGO -------------------------------------------------------- */
+.logo { width: 100%; max-width: 320px; height: auto; }
+.logo-chico { max-width: 150px; }   /* versión pequeña para las páginas de cada día */
+
+/* --- 5. TEXTOS ------------------------------------------------------ */
+.dia {
+  margin: 18px 0 4px;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--salvia);
+}
+h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--salvia);
+}
+.tema { margin: 6px 0 26px; font-style: italic; }
+h2 {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--salvia-suave);
+}
+.mensaje { margin: 18px 0; }
+.nota { font-size: 0.9rem; color: var(--gris); }
+
+/* --- 6. BLOQUES (Para meditar / Para escuchar) ---------------------- */
+.bloque { border-top: 1px solid var(--arena); padding: 24px 0; }
+.cita-ref { margin: 0 0 8px; font-size: 1.6rem; font-weight: 600; }
+.reflexion { margin: 14px 0 0; }
+.cancion { margin: 0 0 14px; font-size: 1.15rem; }
+
+/* Las cajas con borde punteado marcan lo que todavía hay que rellenar. */
+.pendiente {
+  padding: 12px 14px;
+  border: 1px dashed var(--arena);
+  border-radius: 10px;
+  color: var(--gris);
+  font-style: italic;
+}
+
+/* --- 7. BOTONES Y ENLACES ------------------------------------------- */
+.boton {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 14px 24px;
+  border-radius: 999px;          /* bordes totalmente redondos */
+  background: var(--salvia);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton:hover { background: #4d5c42; }
+.alternativo { margin: 14px 0 0; font-size: 0.95rem; }
+.alternativo a { color: var(--salvia); }
+
+/* Un borde visible al navegar con teclado (accesibilidad). */
+a:focus-visible { outline: 3px solid var(--arena); outline-offset: 3px; }
+
+/* --- 8. PIE --------------------------------------------------------- */
+footer {
+  border-top: 1px solid var(--arena);
+  padding-top: 20px;
+  font-size: 0.95rem;
+  color: var(--salvia);
+}
+
+/* ============================================================
+   AÑADIDOS: cuenta regresiva, candado, sorpresas
+   ============================================================ */
+.cuenta {
+  text-align: center; padding: 10px 16px;
+  background: var(--salvia); color: #fff;
+  font-size: 0.9rem; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.cuenta:empty { display: none; }
+
+/* Candado por fecha: el JS pone la clase "bloqueado" en <html> */
+.candado { display: none; border-top: 1px solid var(--arena); padding: 24px 0; }
+html.bloqueado .candado { display: block; }
+html.bloqueado .contenido { display: none; }
+.faltan { font-weight: 600; color: var(--salvia); }
+
+.lista-prev { list-style: none; padding: 0; margin: 0; }
+.lista-prev .boton { display: block; margin: 8px 0; }
+
+/* Formularios */
+.campo {
+  width: 100%; margin: 8px 0; padding: 12px 14px;
+  border: 1px solid var(--arena); border-radius: 10px;
+  background: #fff; color: var(--texto);
+  font: inherit; font-size: 1.05rem;
+}
+button.boton { border: 0; cursor: pointer; font-family: inherit; }
+button.boton:disabled { opacity: 0.5; cursor: default; }
+
+/* Video */
+.video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 10px; }
+
+/* Ruleta */
+.ruleta { width: 100%; max-width: 320px; height: auto; margin: 6px auto 0; display: block; }
+.ruleta-giro { transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 1); }
+.ruleta-num { font-size: 22px; font-weight: 600; font-family: inherit; }
+.resultado { min-height: 3.2em; margin: 14px 0 0; font-size: 1.2rem; font-weight: 600; color: var(--salvia); }
+
+/* Memoria */
+.memoria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.carta-juego {
+  position: relative; aspect-ratio: 1; border: 1px solid var(--arena); border-radius: 12px;
+  background: var(--salvia); color: #fff; font-size: 1.6rem; cursor: pointer; padding: 0;
+}
+.carta-juego .cara { display: none; font-size: 2.2rem; }
+.carta-juego .dorso { color: var(--arena); }
+.carta-juego.volteada, .carta-juego.par { background: #fff; }
+.carta-juego.volteada .cara, .carta-juego.par .cara { display: inline; }
+.carta-juego.volteada .dorso, .carta-juego.par .dorso { display: none; }
+.carta-juego.par { border-color: var(--salvia); }
+
+/* Quiz */
+.progreso { margin: 0 0 6px; font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--salvia-suave); }
+.pregunta { margin: 0 0 14px; font-size: 1.5rem; font-weight: 600; line-height: 1.2; color: var(--salvia); }
+.opcion {
+  display: block; width: 100%; margin: 8px 0; padding: 13px 16px;
+  border: 1px solid var(--arena); border-radius: 12px; background: #fff;
+  color: var(--texto); font: inherit; font-size: 1.05rem; text-align: left; cursor: pointer;
+}
+.opcion:hover, .opcion:focus-visible { border-color: var(--salvia); }
+
+/* Carta final */
+.carta { text-align: left; font-size: 1.15rem; }
+.carta p { margin: 0 0 14px; }
+
+
+/* ============================================================
+   ESTILO NAVIDEÑO (cálido, mínimo y con detalles dorados)
+   Basado en la publicidad: crema, verde oscuro, rojo y dorado.
+   ============================================================ */
+@font-face {
+  font-family: "Dancing Script";
+  font-style: normal; font-weight: 700; font-display: swap;
+  src: url("fonts/dancing-script-latin-700-normal.woff2") format("woff2");
+}
+body {
+  background:
+    radial-gradient(ellipse at 50% -10%, #fff8e8 0%, rgba(255,248,232,0) 60%),
+    var(--crema);
+}
+.tarjeta { position: relative; padding-top: 46px; }
+/* ramitas de pino en las esquinas */
+.tarjeta::before, .tarjeta::after {
+  content: ""; position: absolute; width: 130px; height: 90px; pointer-events: none;
+  background-repeat: no-repeat; background-size: contain; opacity: 0.95;
+}
+.tarjeta::before { top: 0; left: 0; background-image: url("rama.png"); }
+.tarjeta::after  { bottom: 0; right: 0; transform: rotate(180deg); background-image: url("rama.png"); }
+
+.cuenta { background: #2f4a2c; color: #f3dca0; border-bottom: 2px solid var(--arena); }
+
+.dia {
+  display: inline-block; margin: 16px 0 8px; padding: 4px 16px;
+  border-radius: 999px; background: #2f4a2c; color: #f3dca0;
+  border: 1px solid var(--arena); letter-spacing: 0.12em;
+}
+h1 {
+  font-family: "Dancing Script", "Cormorant Garamond", cursive;
+  font-weight: 700; font-size: 2.6rem; line-height: 1.05; color: var(--rojo);
+}
+.tema { color: var(--salvia); font-size: 1.15rem; }
+h2 { color: var(--salvia); letter-spacing: 0.12em; }
+h2::before, h2::after { content: "\2726"; color: var(--arena); margin: 0 8px; font-size: 0.8em; }
+
+/* cada bloque es una tarjetita con borde dorado */
+.bloque, .candado {
+  border: 1px solid #e6cf9b; border-radius: 18px;
+  background: rgba(255,255,255,0.6);
+  padding: 20px 18px; margin: 16px 0;
+  box-shadow: 0 2px 10px rgba(120,90,30,0.07);
+}
+.cita-ref { color: var(--rojo); }
+.faltan { color: var(--rojo); }
+
+.boton { background: var(--rojo); border: 1px solid #e2c477; box-shadow: 0 2px 0 #8c1820; }
+.boton:hover { background: #951a22; }
+.alternativo a { color: var(--rojo); }
+
+.pendiente { background: rgba(255,255,255,0.5); }
+.resultado, .pregunta { color: var(--rojo); }
+.carta-juego { background: #2f4a2c; border-color: var(--arena); }
+.opcion { background: #fffdf7; border-color: #e6cf9b; }
+.opcion:hover, .opcion:focus-visible { border-color: var(--rojo); }
+.campo { background: #fffdf7; border-color: #e6cf9b; }
+
+footer { position: relative; border-top: 0; padding-top: 28px; color: var(--salvia); }
+footer::before { content: "\2726  \2726  \2726"; position: absolute; top: 0; left: 0; right: 0; color: var(--arena); letter-spacing: 0.4em; }
+
+/* ajustes finos */
+
+.tarjeta { padding-bottom: 84px; }
+.tarjeta::before { left: 0; top: 4px; width: 112px; height: 78px; }
+.tarjeta::after  { right: 0; bottom: 4px; width: 112px; height: 78px; }
+
+.tarjeta::before, .tarjeta::after { width: 104px; height: 126px; background-position: center; }
+.tarjeta::after { background-position: left top; }
+
+/* aviso grande cuando el día todavía no se abre */
+.fecha-grande { font-size: 1.5rem; line-height: 1.25; margin: 6px 0 10px; color: var(--salvia); }
+.fecha-grande strong { color: var(--rojo); }
+.candado h2 { margin-bottom: 10px; }
+.cancion { font-size: 1.2rem; }
+.logo { display: block; margin-left: auto; margin-right: auto; }
+html { background: var(--crema); }
