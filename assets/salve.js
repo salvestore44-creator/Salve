@@ -197,9 +197,54 @@ function ruleta(root) {
     g.style.transform = "rotate(" + rot + "deg)";
     setTimeout(function () {
       res.textContent = (idx + 1) + ". " + GESTOS[idx];
+      res.classList.remove("pop"); void res.offsetWidth; res.classList.add("pop"); fiesta();
       girando = false; btn.disabled = false; btn.textContent = "Girar otra vez";
     }, 4100);
   });
+}
+
+/* ---------- FIESTA: confeti, estrellas y nieve ---------- */
+function fiesta() {
+  var old = document.getElementById("fiesta"); if (old) old.remove();
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var cv = document.createElement("canvas"); cv.id = "fiesta";
+  cv.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+  var W = cv.width = window.innerWidth, H = cv.height = window.innerHeight;
+  document.body.appendChild(cv);
+  var c = cv.getContext("2d"), col = ["#b3202a", "#2f4a2c", "#d2ab62", "#e8c97a", "#4f6b46", "#ffffff"], P = [];
+  function add(o) { o.r = Math.random() * 6; o.vr = (Math.random() - .5) * .4; o.s = 5 + Math.random() * 6; P.push(o); }
+  function cannon(left, k) {
+    for (var i = 0; i < k; i++) {
+      var a = -(0.9 + Math.random() * .6), sp = (H / 45) * (.7 + Math.random() * .6) + 6;
+      var dir = left ? 1 : -1;
+      add({ x: left ? 0 : W, y: H, vx: Math.cos(a) * sp * dir * .9 + dir * 2, vy: Math.sin(a) * sp, g: .22, c: col[i % 6], t: i % 3, l: 230 });
+    }
+  }
+  function burst(x, y, k) {
+    for (var i = 0; i < k; i++) {
+      var a = Math.random() * 6.283, sp = 3 + Math.random() * 6;
+      add({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 2, g: .13, c: col[i % 6], t: i % 3, l: 170 });
+    }
+  }
+  for (var i = 0; i < 50; i++) add({ x: Math.random() * W, y: -Math.random() * H, vx: (Math.random() - .5), vy: .8 + Math.random(), g: 0, c: "#fff", t: 3, l: 300, s: 2 + Math.random() * 3 });
+  cannon(true, 90); cannon(false, 90);
+  setTimeout(function () { burst(W * .3, H * .3, 50); }, 450);
+  setTimeout(function () { burst(W * .7, H * .25, 50); }, 800);
+  setTimeout(function () { burst(W * .5, H * .38, 60); }, 1150);
+  var f = 0;
+  (function loop() {
+    c.clearRect(0, 0, W, H);
+    P.forEach(function (q) {
+      if (q.l <= 0) return; q.l--; q.vy += q.g; q.x += q.vx; q.y += q.vy; q.r += q.vr;
+      c.save(); c.globalAlpha = Math.min(1, q.l / 40); c.translate(q.x, q.y); c.rotate(q.r); c.fillStyle = q.c;
+      if (q.t === 0) c.fillRect(-q.s / 2, -q.s / 4, q.s, q.s / 2);
+      else if (q.t === 1) { c.beginPath(); c.arc(0, 0, q.s / 2, 0, 7); c.fill(); }
+      else if (q.t === 3) { c.strokeStyle = "#d2ab62"; c.beginPath(); c.arc(0, 0, q.s, 0, 7); c.fill(); c.stroke(); }
+      else { c.beginPath(); for (var k = 0; k < 10; k++) { var r = k % 2 ? q.s / 2 : q.s; c.lineTo(Math.cos(k * .628) * r, Math.sin(k * .628) * r); } c.fill(); }
+      c.restore();
+    });
+    if (++f < 320) requestAnimationFrame(loop); else cv.remove();
+  })();
 }
 
 /* ---------- MEMORIA ---------- */
@@ -255,8 +300,10 @@ function quiz(root) {
     Object.keys(puntos).forEach(function (k) { if (puntos[k] > puntos[mejor]) mejor = k; });
     var p = PERSONAJES[mejor];
     root.appendChild(h("p", "progreso", "Tu resultado"));
-    root.appendChild(h("p", "pregunta", "Eres " + p.nombre));
-    root.appendChild(h("p", null, p.texto));
+    root.appendChild(h("div", "estrella-premio", "★"));
+    root.appendChild(h("p", "pregunta pop", "Eres " + p.nombre));
+    root.appendChild(h("p", "pop", p.texto));
+    fiesta();
     var compartir = h("a", "boton", "Compartir mi resultado");
     compartir.href = "https://wa.me/?text=" + encodeURIComponent("En el pesebre de Salve soy " + p.nombre + " ✨ " + p.texto);
     compartir.target = "_blank"; compartir.rel = "noopener";
